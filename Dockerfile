@@ -1,12 +1,13 @@
 # Use official Node.js image
-FROM node:18-slim
+FROM node:20-slim
 
 # Set working directory
 WORKDIR /app
 
 # Copy package files and install dependencies
 COPY package*.json ./
-RUN npm install
+RUN npm install \
+apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # Copy the rest of the application
 COPY . .
